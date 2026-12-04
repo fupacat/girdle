@@ -10,7 +10,7 @@ click==8.5.1
     # via girdle (pyproject.toml)
 colorama==0.4.6
     # via pytest
-coverage[toml]==7.17.5
+coverage[toml]==7.18.0
     # via pytest-cov
 distlib==0.4.4
     # via virtualenv
@@ -24,7 +24,7 @@ iniconfig==2.3.1
     # via pytest
 jinja2==3.1.6
     # via girdle (pyproject.toml)
-markdown-it-py==4.2.0
+markdown-it-py==4.3.0
     # via
     #   mdformat
     #   mdformat-gfm
@@ -56,7 +56,7 @@ packaging==26.3
     # via pytest
 pathspec==1.1.1
     # via yamllint
-platformdirs==4.14.5
+platformdirs==4.14.9
     # via virtualenv
 pluggy==1.7.0
     # via
@@ -81,7 +81,7 @@ pytest-timeout==2.4.0
     # via pytest-mergify
 python-discovery==1.9.7
     # via virtualenv
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via
     #   girdle (pyproject.toml)
     #   pre-commit
@@ -90,7 +90,7 @@ ruamel-yaml==0.19.1
     # via mdformat-frontmatter
 ruff==0.17.6
     # via girdle (pyproject.toml)
-tree-sitter==0.26.1
+tree-sitter==0.27.0
     # via
     #   girdle (pyproject.toml)
     #   tree-sitter-language-pack
