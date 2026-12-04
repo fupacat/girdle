@@ -81,7 +81,7 @@ pytest-timeout==2.4.0
     # via pytest-mergify
 python-discovery==1.9.7
     # via virtualenv
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via
     #   girdle (pyproject.toml)
     #   pre-commit
