@@ -90,7 +90,7 @@ ruamel-yaml==0.19.1
     # via mdformat-frontmatter
 ruff==0.17.6
     # via girdle (pyproject.toml)
-tree-sitter==0.26.1
+tree-sitter==0.27.0
     # via
     #   girdle (pyproject.toml)
     #   tree-sitter-language-pack
