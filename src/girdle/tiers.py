@@ -1,7 +1,7 @@
-"""Tier/CategoryResult live here, separate from schema.py, so both
-schema.py (ScanResult etc.) and hygiene.py can depend on them without a
-circular import (schema.py needs HygieneResult, hygiene.py needs
-CategoryResult). schema.py re-exports these names, so existing
+"""Tier/CategoryResult live here, outside the schema package, so both
+girdle.schema (ScanResult etc.) and hygiene.py can depend on them without a
+circular import (girdle.schema needs HygieneResult, hygiene.py needs
+CategoryResult). girdle.schema re-exports these names, so existing
 `from girdle.schema import Tier, CategoryResult` call sites are unaffected.
 """
 

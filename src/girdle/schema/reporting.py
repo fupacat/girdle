@@ -1,98 +1,18 @@
-"""Data shapes for a girdle scan result.
-
-This is the single source of truth: the CLI's JSON output is a direct
-serialization of `ScanResult`, and the HTML dashboard renders the same
-object. Never build a second, dashboard-only representation.
+"""`ScanResult`: the whole scan, composed from the other schema modules,
+plus the scoring derived from it (check statuses, badges, percentages).
 """
 
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 
 from girdle.checks import CHECK_REGISTRY, Difficulty
 from girdle.hygiene import HygieneResult
 from girdle.platform import PlatformResult
-from girdle.tiers import CategoryResult, Tier
-
-GIRDLE_VERSION = "0.1.0"
-
-CATEGORY_NAMES = ("tests", "lint", "coverage", "build", "reproducibility", "ci_gating")
-BADGE_BY_DIFFICULTY = {
-    Difficulty.BASIC: "bronze",
-    Difficulty.INTERMEDIATE: "silver",
-    Difficulty.ADVANCED: "gold",
-}
-
-
-@dataclass
-class ActiveHarmFinding:
-    path: str
-    kind: str
-    reason: str
-    evidence: str
-
-    def to_dict(self) -> dict:
-        return {
-            "path": self.path,
-            "kind": self.kind,
-            "reason": self.reason,
-            "evidence": self.evidence,
-        }
-
-
-@dataclass
-class ActiveHarmResult:
-    findings: list[ActiveHarmFinding] = field(default_factory=list)
-
-    @property
-    def present(self) -> bool:
-        return bool(self.findings)
-
-    def to_dict(self) -> dict:
-        return {
-            "present": self.present,
-            "findings": [finding.to_dict() for finding in self.findings],
-        }
-
-
-@dataclass
-class EcosystemResult:
-    id: str
-    language: str
-    toolchain: str
-    root: str
-    variants: list[str] = field(default_factory=list)
-    categories: dict[str, CategoryResult] = field(default_factory=dict)
-    applicable_categories: list[str] = field(default_factory=lambda: list(CATEGORY_NAMES))
-
-    @property
-    def _applicable_tiers(self) -> list[Tier]:
-        return [self.categories[c].tier for c in self.applicable_categories if c in self.categories]
-
-    @property
-    def category_min(self) -> int:
-        return min((int(t) for t in self._applicable_tiers), default=0)
-
-    @property
-    def category_avg(self) -> float:
-        applicable = self._applicable_tiers
-        if not applicable:
-            return 0.0
-        return round(sum(int(t) for t in applicable) / (len(applicable) * Tier.VERIFIED), 4)
-
-    def to_dict(self) -> dict:
-        return {
-            "id": self.id,
-            "language": self.language,
-            "toolchain": self.toolchain,
-            "variants": self.variants,
-            "root": self.root,
-            "categories": {k: v.to_dict() for k, v in self.categories.items()},
-            "category_min": self.category_min,
-            "category_avg": self.category_avg,
-            "applicable_categories": self.applicable_categories,
-        }
+from girdle.schema.core import BADGE_BY_DIFFICULTY, GIRDLE_VERSION
+from girdle.schema.detection import ActiveHarmResult, EcosystemResult
+from girdle.tiers import Tier
 
 
 @dataclass
@@ -299,14 +219,4 @@ class ScanResult:
         }
 
 
-__all__ = [
-    "Tier",
-    "CategoryResult",
-    "EcosystemResult",
-    "ScanResult",
-    "ActiveHarmFinding",
-    "ActiveHarmResult",
-    "CATEGORY_NAMES",
-    "GIRDLE_VERSION",
-    "asdict",
-]
+__all__ = ["ScanResult"]

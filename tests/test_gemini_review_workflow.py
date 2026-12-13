@@ -65,6 +65,7 @@ def test_high_risk_changes_are_never_auto_approved() -> None:
     assert ".mergify.yml" in resolve
     assert '.github/workflows/' in resolve
     assert "src/girdle/schema.py" in resolve
+    assert "src/girdle/schema/" in resolve
     assert "src/girdle/detectors/base.py" in resolve
     assert "mode=high-risk" in resolve
     # A requested-changes review blocks the merge until dismissed; withholding the

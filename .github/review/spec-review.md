@@ -24,7 +24,7 @@ approve on overall impression.
   without superseding it fails.
 - **Scope.** The `governs:` paths must match the paths the PR adds or
   changes, and a spec PR must not contain implementation code. Listing
-  `src/girdle/schema.py`, `detectors/base.py` or any workflow file under
+  `src/girdle/schema/`, `detectors/base.py` or any workflow file under
   `governs:` means a human decides: do not approve.
 - **Single source of truth.** A requirement that adds a second
   representation of scan output, instead of extending `ScanResult`, fails.

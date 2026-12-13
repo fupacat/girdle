@@ -153,6 +153,10 @@ trade-off is chosen on purpose rather than by omission.
 
 ## Not yet decided
 
+- **Update 2026-12-13**: `schema.py` became the `src/girdle/schema/` package
+  (`core`, `detection`, `reporting`), same `girdle.schema` import path. The
+  scoring logic still lives inside `ScanResult` in `reporting.py`; pulling it
+  out into its own module is the open follow-up.
 - Whether `schema.py` specifically should be split (e.g. per-category
   result types in their own modules, composed rather than one growing
   dataclass file) - no design done yet, and the module's own
