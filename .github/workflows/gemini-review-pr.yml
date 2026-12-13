@@ -104,6 +104,7 @@ jobs:
                 . == ".mergify.yml" or
                 startswith(".github/workflows/") or
                 . == "src/girdle/schema.py" or
+                startswith("src/girdle/schema/") or
                 . == "src/girdle/detectors/base.py"
               )
             ] | unique | join(", ")

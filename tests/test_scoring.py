@@ -43,7 +43,7 @@ def test_scan_result_overall_min_is_weakest_ecosystem():
 
 def test_percentages_multi_category_and_overall_distinct(monkeypatch):
     monkeypatch.setattr(
-        "girdle.schema.CHECK_REGISTRY",
+        "girdle.schema.reporting.CHECK_REGISTRY",
         {
             "shared": CheckEntry("shared", ("category_a", "category_b"), Difficulty.BASIC),
             "a_only": CheckEntry("a_only", ("category_a",), Difficulty.BASIC),
@@ -73,7 +73,7 @@ def test_percentages_multi_category_and_overall_distinct(monkeypatch):
 
 def test_overall_percentage_zero_when_no_applicable_checks(monkeypatch):
     monkeypatch.setattr(
-        "girdle.schema.CHECK_REGISTRY",
+        "girdle.schema.reporting.CHECK_REGISTRY",
         {
             "unseen": CheckEntry("unseen", ("empty_category",), Difficulty.BASIC),
         },
@@ -84,7 +84,7 @@ def test_overall_percentage_zero_when_no_applicable_checks(monkeypatch):
 
 def test_ecosystem_checks_use_registry_categories_not_key_name(monkeypatch):
     monkeypatch.setattr(
-        "girdle.schema.CHECK_REGISTRY",
+        "girdle.schema.reporting.CHECK_REGISTRY",
         {
             "custom_tests_check": CheckEntry("custom_tests_check", ("tests",), Difficulty.BASIC),
         },
@@ -102,7 +102,7 @@ def test_ecosystem_checks_use_registry_categories_not_key_name(monkeypatch):
 
 def test_ecosystem_falls_back_when_key_result_not_applicable(monkeypatch):
     monkeypatch.setattr(
-        "girdle.schema.CHECK_REGISTRY",
+        "girdle.schema.reporting.CHECK_REGISTRY",
         {
             "custom_tests_check": CheckEntry("custom_tests_check", ("tests",), Difficulty.BASIC),
         },
@@ -132,7 +132,7 @@ def test_ecosystem_falls_back_when_key_result_not_applicable(monkeypatch):
 
 def test_percentage_scoring_distinguishes_overall_from_category_double_counting(monkeypatch):
     monkeypatch.setattr(
-        "girdle.schema.CHECK_REGISTRY",
+        "girdle.schema.reporting.CHECK_REGISTRY",
         {
             "a": CheckEntry("a", ("cat1", "cat2"), Difficulty.BASIC),
             "b": CheckEntry("b", ("cat1",), Difficulty.INTERMEDIATE),
@@ -157,7 +157,7 @@ def test_percentage_scoring_distinguishes_overall_from_category_double_counting(
 
 def test_category_with_zero_applicable_checks_is_safe(monkeypatch):
     monkeypatch.setattr(
-        "girdle.schema.CHECK_REGISTRY",
+        "girdle.schema.reporting.CHECK_REGISTRY",
         {"x": CheckEntry("x", ("empty",), Difficulty.BASIC)},
     )
     result = ScanResult(repo_root=".", scanned_at="now", mode="static")
@@ -168,7 +168,7 @@ def test_category_with_zero_applicable_checks_is_safe(monkeypatch):
 
 def test_zero_percent_is_neutral_state(monkeypatch):
     monkeypatch.setattr(
-        "girdle.schema.CHECK_REGISTRY",
+        "girdle.schema.reporting.CHECK_REGISTRY",
         {"x": CheckEntry("x", ("cat",), Difficulty.BASIC)},
     )
     result = ScanResult(
@@ -182,7 +182,7 @@ def test_zero_percent_is_neutral_state(monkeypatch):
 
 def test_crossing_difficulty_threshold_earns_badge_state(monkeypatch):
     monkeypatch.setattr(
-        "girdle.schema.CHECK_REGISTRY",
+        "girdle.schema.reporting.CHECK_REGISTRY",
         {
             "basic": CheckEntry("basic", ("cat",), Difficulty.BASIC),
             "intermediate": CheckEntry("intermediate", ("cat",), Difficulty.INTERMEDIATE),
@@ -207,7 +207,7 @@ def test_crossing_difficulty_threshold_earns_badge_state(monkeypatch):
 
 def test_intermediate_only_category_can_earn_silver(monkeypatch):
     monkeypatch.setattr(
-        "girdle.schema.CHECK_REGISTRY",
+        "girdle.schema.reporting.CHECK_REGISTRY",
         {"x": CheckEntry("x", ("cat",), Difficulty.INTERMEDIATE)},
     )
     result = ScanResult(
@@ -222,7 +222,7 @@ def test_intermediate_only_category_can_earn_silver(monkeypatch):
 
 def test_active_harm_forces_red_state(monkeypatch):
     monkeypatch.setattr(
-        "girdle.schema.CHECK_REGISTRY",
+        "girdle.schema.reporting.CHECK_REGISTRY",
         {"x": CheckEntry("x", ("cat",), Difficulty.BASIC)},
     )
     result = ScanResult(
@@ -241,7 +241,7 @@ def test_active_harm_forces_red_state(monkeypatch):
 
 def test_applicable_missing_category_result_counts_as_failing(monkeypatch):
     monkeypatch.setattr(
-        "girdle.schema.CHECK_REGISTRY",
+        "girdle.schema.reporting.CHECK_REGISTRY",
         {"tests": CheckEntry("tests", ("tests",), Difficulty.INTERMEDIATE)},
     )
     eco = EcosystemResult(
@@ -260,7 +260,7 @@ def test_applicable_missing_category_result_counts_as_failing(monkeypatch):
 
 def test_hygiene_and_ecosystem_contributions_both_count(monkeypatch):
     monkeypatch.setattr(
-        "girdle.schema.CHECK_REGISTRY",
+        "girdle.schema.reporting.CHECK_REGISTRY",
         {"shared": CheckEntry("shared", ("cat",), Difficulty.BASIC)},
     )
     eco = EcosystemResult(

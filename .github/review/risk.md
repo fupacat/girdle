@@ -19,6 +19,6 @@ Always at least medium risk:
 - Changes to `.mergify.yml`, `.github/dependabot.yml`, or any GitHub
   Actions workflow under `.github/workflows/`: they affect merge/CI
   automation for every other PR, not just their own.
-- Changes to `src/girdle/schema.py`: it is the single source of truth for
+- Changes to `src/girdle/schema/`: it is the single source of truth for
   scan output (CLI JSON and the HTML dashboard both render `ScanResult`),
   so a change there can silently break both consumers at once.
